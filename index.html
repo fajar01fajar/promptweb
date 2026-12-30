@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXA | AI untuk Anak SMA</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: #0b0d12; color: #e8eaf0; font-family: system-ui, sans-serif; line-height: 1.6; }
+  .wadah { max-width: 900px; margin: auto; padding: 0 20px; }
+  nav { display: flex; justify-content: space-between; padding: 20px 0; }
+  nav b { letter-spacing: 4px; }
+  a { color: #8ab4ff; text-decoration: none; }
+  h1 { font-size: 40px; line-height: 1.15; margin: 30px 0 14px; }
+  h1 span { color: #8ab4ff; }
+  h2 { margin: 48px 0 16px; }
+  .redup { color: #9aa0ad; }
+  img { width: 100%; height: 220px; object-fit: cover; border-radius: 16px; display: block; }
+  .hero { margin-top: 28px; height: 260px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .kartu { background: #141821; border: 1px solid #252b38; border-radius: 20px; padding: 12px; transition: .25s; }
+  .kartu:hover { transform: translateY(-4px); border-color: #8ab4ff; }
+  .kartu h3 { margin: 12px 4px 4px; }
+  .kartu p { margin: 0 4px 6px; }
+  input, select, button { width: 100%; padding: 14px; margin-bottom: 10px; border-radius: 12px; border: 1px solid #252b38; background: #141821; color: inherit; font-size: 15px; }
+  button { background: #8ab4ff; color: #0b0d12; font-weight: bold; border: none; }
+  #hasil { background: #141821; border-radius: 12px; padding: 16px; }
+  footer { margin-top: 50px; padding: 24px 0; border-top: 1px solid #252b38; }
+</style>
+</head>
+<body>
+<div class="wadah">
+  <nav><b>NEXA</b><a href="#coba">Coba sekarang</a></nav>
+
+  <h1>Belajar lebih cerdas<br>bersama <span>AI</span>.</h1>
+  <p class="redup">Teman belajar untuk anak SMA: paham materi, latihan soal, dan siap ujian.</p>
+  <img class="hero" src="https://images.unsplash.com/photo-1753513291124-4f615bf1f6de?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="Ilustrasi otak AI di atas prosesor">
+
+  <h2>Apa yang bisa kamu lakukan?</h2>
+  <div class="grid">
+    <div class="kartu">
+      <img src="https://images.unsplash.com/photo-1758612215020-842383aadb9e?fm=jpg&q=70&w=600&auto=format&fit=crop" alt="Mengetik di laptop">
+      <h3>Pahami materi</h3>
+      <p class="redup">Minta AI menjelaskan pelajaran sulit dengan bahasa sederhana.</p>
+    </div>
+    <div class="kartu">
+      <img src="https://images.unsplash.com/photo-1753613648242-6b6c5b88e4d1?fm=jpg&q=70&w=600&auto=format&fit=crop" alt="Belajar coding di laptop">
+      <h3>Belajar coding</h3>
+      <p class="redup">Bangun website pertamamu dan cari tahu penyebab error.</p>
+    </div>
+  </div>
+
+  <h2 id="coba">Pembuat Prompt Belajar</h2>
+  <input id="topik" placeholder="Topik, misalnya: hukum Newton">
+  <select id="mode">
+    <option value="Jelaskan dengan bahasa sederhana dan contoh tentang">Jelaskan materi</option>
+    <option value="Buatkan 5 soal latihan beserta pembahasan tentang">Latihan soal</option>
+    <option value="Buatkan rangkuman singkat tentang">Rangkuman</option>
+  </select>
+  <button id="buat">Buat prompt</button>
+  <p id="hasil" class="redup">Prompt kamu akan muncul di sini.</p>
+
+  <footer class="redup">© 2026 NEXA · dibuat oleh JARZZ · Foto: Unsplash</footer>
+</div>
+<script>
+  document.getElementById("buat").onclick = function () {
+    const topik = document.getElementById("topik").value.trim();
+    const mode = document.getElementById("mode").value;
+    document.getElementById("hasil").textContent = topik
+      ? mode + " " + topik + " untuk siswa SMA."
+      : "Isi topiknya dulu, ya.";
+  };
+</script>
+</body>
+</html>
